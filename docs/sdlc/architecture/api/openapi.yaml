@@ -2,6 +2,84 @@
 openapi: 3.1.0
 info:
   title: water remainder
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /:
+    get:
+      summary: 'Serves the built React web application (or redirects to the static
+        SPA origin, depending on deploy). No feature data is '
+      description: Serves the built React web application (or redirects to the static
+        SPA origin, depending on deploy). No feature data is exchanged.
+      operationId: get
+      parameters: []
+      responses:
+        '200':
+          description: 200 HTML (SPA entry) or static asset
+  /health:
+    get:
+      summary: Liveness/readiness check for the FastAPI app server used by the deployment
+        platform.
+      description: Liveness/readiness check for the FastAPI app server used by the
+        deployment platform.
+      operationId: get_health
+      parameters: []
+      responses:
+        '200':
+          description: '200 {"status": "ok"}'
+components:
+  schemas:
+    settings:
+      type: object
+      properties:
+        daily_goal:
+          type: string
+        unit:
+          type: string
+        reminders_enabled:
+          type: boolean
+        reminder_interval_minutes:
+          type: string
+        active_hours_start:
+          type: string
+        active_hours_end:
+          type: string
+      required:
+      - daily_goal
+      - unit
+      - reminders_enabled
+      - reminder_interval_minutes
+      - active_hours_start
+      - active_hours_end
+    drink_entry:
+      type: object
+      properties:
+        id:
+          type: string
+        day:
+          type: string
+        amount:
+          type: string
+        preset:
+          type: string
+        logged_at:
+          type: string
+      required:
+      - id
+      - day
+      - amount
+      - preset
+      - logged_at
+    day_summary:
+      type: object
+      properties:
+        day:
+          type: string
+        total_amount:
+          type: string
+        goal_at_day:
+          type: string
+      required:
+      - day
+      - total_amount
+      - goal_at_day
